@@ -2,6 +2,18 @@
 import pyttsx3  # For text to speeh
 import speech_recognition as sr  # For Speech to text
 import time  # Work to time and timeslaps
+import datetime  # Working with date and time both
+import webbrowser as w  # Working with browser
+
+# Register chrome browser
+w.register(
+    "chrome",
+    None,
+    w.BackgroundBrowser("C:\Program Files\Google\Chrome\Application\chrome.exe"),
+)
+# Set chrome browser for browsing
+browse = w.get("chrome")
+
 
 # Initialize pyttsx3
 engine = pyttsx3.init("sapi5")
@@ -64,6 +76,29 @@ def assistant():
             name = listen()
             speak(f"How are you {name}")
         # ================================================================================================
+        # Date and time,,,
+        elif command == "what is the current time":
+            current_time = datetime.datetime.now().strftime("%H:%M:%S")
+            speak(f"The current time is {current_time}")
+        elif command == "what is today's date":
+            today = datetime.datetime.now().strftime("%d-%m-%Y")
+            speak(f"Today is {today}")
+        # ================================================================================================
+        # Online browsing,,,
+        elif command == "open youtube":
+            speak("Opening YouTube")
+            browse.open("https://www.youtube.com/")
+            speak("What would you like to search")
+        elif command == "open google":
+            browse.open("https://www.google.com/")
+        elif command == "open google collab":
+            browse.open(
+                "https://colab.research.google.com/drive/1peehkpJJInbJ6xWZdymjghx7TsOKn17A"
+            )
+        elif command == "open my leetcode":
+            speak("Opening leetcode.")
+            browse.open("https://leetcode.com/u/Vyom_Pratap_Singh/")
+        # =============================================================================================================
 
         # Stop Assistant
         elif command == "stop" or command == "exit" or command == "ok bye":
