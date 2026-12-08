@@ -4,6 +4,7 @@ import speech_recognition as sr  # For Speech to text
 import time  # Work to time and timeslaps
 import datetime  # Working with date and time both
 import webbrowser as w  # Working with browser
+import os  # Working with operating system
 
 # Register chrome browser
 w.register(
@@ -99,6 +100,37 @@ def assistant():
             speak("Opening leetcode.")
             browse.open("https://leetcode.com/u/Vyom_Pratap_Singh/")
         # =============================================================================================================
+        # Creating a new file
+        elif command == "create a file":
+            speak("Tell me the file name with extension")
+            file_name = listen()
+            with open(file_name, "a") as f:
+                speak("File created succesfully")
+                if file_name.endswith(".txt"):  # Adding data to new file
+                    while True:
+                        speak("Would! you like to add something, Say yes or no")
+                        answer = listen()
+                        if answer == "yes":
+                            speak("Speak your content")
+                            data = listen()
+                            f.write(data)
+                        elif answer == "nope":
+                            speak("Okay Thanks")
+                            break
+        elif command == "delete a file":
+            speak("Tell me the file name with extension you want to delete?")
+            file_name = listen()
+            try:
+                os.remove(file_name)
+                speak("Deletion succesfull")
+            except:
+                speak("Cannot find the file or something went wrong!!")
+        elif command == "create a folder":
+            speak("Tell me the Name of the folder")
+            folder_name = listen()
+            os.mkdir(folder_name)
+
+        # =========================================================================================================
 
         # Stop Assistant
         elif command == "stop" or command == "exit" or command == "ok bye":
